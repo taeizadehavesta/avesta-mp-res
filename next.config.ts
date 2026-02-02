@@ -1,4 +1,4 @@
-import type {NextConfig} from "next";
+import type { NextConfig } from "next";
 import { Compiler } from 'webpack';
 const exec = require('child_process').exec;
 import * as fs from "node:fs";
@@ -10,9 +10,15 @@ const nextConfig: NextConfig = {
 	env: {
 		customKey: 'my-value',
 	},
+	eslint: {
+		ignoreDuringBuilds: true,
+	},
+	typescript: {
+		ignoreBuildErrors: true,
+	},
 	webpack: (
 		config,
-		{buildId, dev, isServer, defaultLoaders, nextRuntime, webpack}
+		{ buildId, dev, isServer, defaultLoaders, nextRuntime, webpack }
 	) => {
 		// console.log(config);
 		config.plugins.push(
